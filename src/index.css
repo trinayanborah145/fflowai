@@ -95,6 +95,60 @@ All colors MUST be HSL.
   .accent-glow {
     box-shadow: 0 0 60px hsla(var(--glow-accent));
   }
+
+  /* Line clamping utilities for consistent text wrapping */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+    hyphens: auto;
+    line-height: 1.1;
+    /* Fallback for older browsers */
+    max-height: 2.2em;
+    /* Force exactly 2 lines */
+    height: auto;
+    min-height: 2.2em;
+  }
+
+  /* Enhanced mobile text sizing */
+  @media (max-width: 640px) {
+    .hero-title-mobile {
+      font-size: 1.5rem !important;
+      line-height: 1.1 !important;
+      word-break: break-word;
+      hyphens: auto;
+      /* Ensure exactly 2 lines on mobile */
+      max-height: 3.3rem;
+      overflow: hidden;
+    }
+  }
+
+  /* Specific breakpoint for very small screens */
+  @media (max-width: 480px) {
+    .hero-title-xs {
+      font-size: 1.25rem !important;
+      line-height: 1.1 !important;
+      word-break: break-word;
+      hyphens: auto;
+      max-height: 2.75rem;
+      overflow: hidden;
+    }
+  }
+
+  /* iPhone specific optimizations */
+  @media (max-width: 414px) {
+    .hero-title-iphone {
+      font-size: 1.4rem !important;
+      line-height: 1.1 !important;
+      word-break: break-word;
+      hyphens: auto;
+      max-height: 3.08rem;
+      overflow: hidden;
+    }
+  }
 }
 
 @layer base {

@@ -52,7 +52,7 @@ const Navbar = () => {
           <div className="hidden md:block">
             <Button variant="outline" size="default" asChild>
               <a href="https://calendly.com/flowai-10x/30min" target="_blank" rel="noopener noreferrer">
-                Enroll now <span className="ml-1">→</span>
+                Book now <span className="ml-1">→</span>
               </a>
             </Button>
           </div>
@@ -84,7 +84,7 @@ const Navbar = () => {
             ))}
             <Button variant="outline" size="lg" className="w-full mt-4" asChild>
               <a href="https://calendly.com/flowai-10x/30min" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>
-                Enroll now <span className="ml-1">→</span>
+                Book now <span className="ml-1">→</span>
               </a>
             </Button>
           </div>

@@ -31,9 +31,9 @@ const Benefits = () => {
     },
     {
       icon: ShieldCheck,
-      title: "Money-Back Guarantee",
+      title: "60-Day Results Guarantee",
       description:
-        "Get a full refund if you don't get a return on investment from FlowAI.10X within 90 days.",
+        "Get real, trackable results from FlowAI within 60 days.",
     },
     {
       icon: Target,
@@ -56,7 +56,7 @@ const Benefits = () => {
             BENEFITS
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight max-w-4xl mx-auto">
-            FlowAI.10X Will Get You The Results You Need Within 90 Days.
+            FlowAI.10X Will Get You The Results You Need Within 60 Days.
           </h2>
         </div>
 

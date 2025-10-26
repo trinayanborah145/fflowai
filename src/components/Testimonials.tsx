@@ -56,24 +56,6 @@ const Testimonials = () => {
       initials: "FC",
     },
     {
-      quote: "Your work was really amazing. Loved the video you created.",
-      name: "Chaat Mastani",
-      role: "Client",
-      initials: "CM",
-    },
-    {
-      quote: "The automation system transformed our entire workflow. Outstanding results!",
-      name: "Sarah Johnson",
-      role: "Business Owner",
-      initials: "SJ",
-    },
-    {
-      quote: "Professional service and incredible attention to detail. Highly recommended!",
-      name: "Mike Chen",
-      role: "Entrepreneur",
-      initials: "MC",
-    },
-    {
       quote: "Best investment we've made. The ROI has been phenomenal!",
       name: "Emma Davis",
       role: "Marketing Director",

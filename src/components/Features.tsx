@@ -43,7 +43,7 @@ const Features = () => {
             WHAT WE BUILD FOR YOU
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-            Everything You Need to Scale — Fully Automated.
+            Everything You Need to Scale Fully Automated.
           </h2>
         </div>
 

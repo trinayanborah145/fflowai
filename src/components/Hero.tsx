@@ -1,8 +1,83 @@
 import { Button } from "@/components/ui/button";
 import flowaiLogo from "@/assets/flowai-logo.png";
 import { TypeAnimation } from 'react-type-animation';
+import { useEffect, useRef } from 'react';
+
+// YouTube Player API types
+declare global {
+  interface Window {
+    YT: any;
+    onYouTubeIframeAPIReady: () => void;
+  }
+}
 
 const Hero = () => {
+  const videoRef = useRef<HTMLIFrameElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    // Enhanced video autoplay with YouTube Player API
+    const initializeVideo = () => {
+      if (window.YT && window.YT.Player && videoRef.current) {
+        new window.YT.Player(videoRef.current, {
+          events: {
+            onReady: (event: any) => {
+              event.target.playVideo();
+              event.target.mute();
+            }
+          }
+        });
+      }
+    };
+
+    // Load YouTube API if not already loaded
+    if (!window.YT) {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      const firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag);
+
+      window.onYouTubeIframeAPIReady = initializeVideo;
+    } else {
+      initializeVideo();
+    }
+
+    // Fallback: reload iframe src after 1 second
+    const timer = setTimeout(() => {
+      if (videoRef.current) {
+        videoRef.current.src = videoRef.current.src;
+      }
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Ensure headline displays in exactly 2 lines
+  useEffect(() => {
+    const ensureTwoLines = () => {
+      if (headlineRef.current) {
+        const element = headlineRef.current;
+        const computedStyle = window.getComputedStyle(element);
+        const lineHeight = parseFloat(computedStyle.lineHeight);
+        const fontSize = parseFloat(computedStyle.fontSize);
+
+        // Force 2 lines by setting max-height
+        if (lineHeight && fontSize) {
+          element.style.maxHeight = `${lineHeight * 2.2}px`;
+        }
+      }
+    };
+
+    // Run after component mounts and font loads
+    const timer = setTimeout(ensureTwoLines, 100);
+    window.addEventListener('resize', ensureTwoLines);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', ensureTwoLines);
+    };
+  }, []);
+
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-24 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background via-background to-background/50 scroll-snap-align-start">
       <div className="container mx-auto max-w-6xl">
@@ -39,9 +114,21 @@ const Hero = () => {
           </div>
 
           {/* ✅ Main Headline - Fixed */}
-          <h1 className="animate-fade-in-up opacity-0 [animation-delay:0.4s] text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-tight max-w-7xl mx-auto">
-            Automate Your Business Systems<br />
-            And Scale Without Stress
+          <h1
+            ref={headlineRef}
+            className="line-clamp-2 hero-title-mobile hero-title-xs hero-title-iphone animate-fade-in-up opacity-0 [animation-delay:0.4s] font-extrabold max-w-7xl mx-auto"
+            style={{
+              fontSize: 'clamp(1.25rem, 4vw, 3.75rem)',
+              lineHeight: '1.1',
+              wordBreak: 'break-word',
+              hyphens: 'auto',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
+              display: '-webkit-box',
+              overflow: 'hidden'
+            }}
+          >
+            Automate Your Business Systems And Scale Without Stress
           </h1>
 
           {/* Subheadline */}
@@ -89,7 +176,8 @@ const Hero = () => {
               {/* YouTube Video Player */}
               <div className="relative aspect-video">
                 <iframe
-                  src="https://www.youtube.com/embed/ZCs6jKHS4Wc?autoplay=1&rel=0&modestbranding=1"
+                  ref={videoRef}
+                  src="https://www.youtube.com/embed/ZCs6jKHS4Wc?rel=0&modestbranding=1&enablejsapi=1"
                   title="FlowAI.10X Welcome Video"
                   className="w-full h-full aspect-video"
                   frameBorder="0"
