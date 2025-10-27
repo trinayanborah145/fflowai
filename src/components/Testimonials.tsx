@@ -88,7 +88,7 @@ const Testimonials = () => {
     <section
       id="testimonials"
       ref={sectionRef}
-      className="py-20 sm:py-28 md:py-32 px-4 sm:px-6 lg:px-8 bg-[#0B0B0B] scroll-snap-align-start"
+      className="py-16 sm:py-20 md:py-28 lg:py-32 px-4 sm:px-6 lg:px-8 bg-[#0B0B0B] scroll-snap-align-start"
       style={{ backgroundColor: '#0B0B0B' }}
     >
       <div className="container mx-auto max-w-4xl">
@@ -107,15 +107,15 @@ const Testimonials = () => {
           {/* Navigation Arrow - Left */}
           <button
             onClick={prevTestimonial}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110"
+            className="absolute left-2 sm:left-0 top-1/2 -translate-y-1/2 z-10 p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110"
             disabled={isAnimating}
           >
-            <ChevronLeft className="w-6 h-6 text-white" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
           </button>
 
           {/* Main Testimonial Card */}
           <div
-            className={`bg-[#111] rounded-3xl p-8 sm:p-12 shadow-2xl transition-all duration-500 hover:shadow-green-500/20 border border-white/10 ${
+            className={`bg-[#111] rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl transition-all duration-500 hover:shadow-green-500/20 border border-white/10 max-w-full ${
               isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
             } ${isAnimating ? "opacity-50 scale-95" : ""}`}
             style={{ backgroundColor: '#111' }}
@@ -131,20 +131,19 @@ const Testimonials = () => {
                 </div>
               </div>
 
-              {/* Content */}
-              <div className="flex-1 text-center sm:text-left space-y-4">
+              <div className="flex-1 text-center sm:text-left space-y-4 min-w-0">
                 {/* Client Info */}
                 <div>
-                  <h4 className="text-white font-semibold text-lg">
+                  <h4 className="text-white font-semibold text-lg break-words">
                     {testimonials[currentIndex].name}
                   </h4>
-                  <p className="text-green-400 text-sm font-medium">
+                  <p className="text-green-400 text-sm font-medium break-words">
                     {testimonials[currentIndex].role}
                   </p>
                 </div>
 
                 {/* Quote */}
-                <blockquote className="text-white text-lg sm:text-xl font-medium italic leading-relaxed">
+                <blockquote className="text-white text-base sm:text-lg md:text-xl font-medium italic leading-relaxed sm:leading-relaxed md:leading-relaxed max-w-full break-words hyphens-auto">
                   "{testimonials[currentIndex].quote}"
                 </blockquote>
 
@@ -160,10 +159,10 @@ const Testimonials = () => {
           {/* Navigation Arrow - Right */}
           <button
             onClick={nextTestimonial}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110"
+            className="absolute right-2 sm:right-0 top-1/2 -translate-y-1/2 z-10 p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110"
             disabled={isAnimating}
           >
-            <ChevronRight className="w-6 h-6 text-white" />
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
           </button>
         </div>
 

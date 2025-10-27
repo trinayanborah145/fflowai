@@ -1,5 +1,4 @@
-import { Instagram, Linkedin, Youtube } from "lucide-react";
-import flowaiLogo from "@/assets/flowai-logo.png";
+import { Instagram, Youtube } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -12,7 +11,6 @@ const Footer = () => {
           {/* Logo & Tagline */}
           <div className="text-center md:text-left">
             <div className="flex items-center gap-2 justify-center md:justify-start text-xl font-bold mb-2">
-              <img src={flowaiLogo} alt="FlowAI.10X Logo" className="w-8 h-8" />
               <span className="uppercase">FLOWAI.10X</span>
             </div>
             <p className="text-muted-foreground text-sm">Automate. Scale. Succeed.</p>
@@ -30,16 +28,7 @@ const Footer = () => {
               <Instagram className="w-5 h-5" />
             </a>
             <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground hover:text-accent transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-5 h-5" />
-            </a>
-            <a
-              href="https://youtube.com"
+              href="https://www.youtube.com/@flowai.10x"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:text-accent transition-colors"

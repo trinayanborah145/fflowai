@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import flowaiLogo from "@/assets/flowai-logo.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -31,7 +30,6 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2 text-xl font-bold tracking-tight">
-            <img src={flowaiLogo} alt="FlowAI.10X Logo" className="w-8 h-8" />
             <span className="text-foreground uppercase font-oswald font-bold tracking-wider">FLOWAI.10X</span>
           </a>
 
